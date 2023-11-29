@@ -23,4 +23,4 @@ My goal with creating Snuggle is to solve these problems.
 
 However, Snuggle also does its best to walk the line between feeling like Java/Rust and feeling like a scripting language. It tries to keep syntax short, with operator overloads and expression-based syntax, while still allowing a good deal of type flexibility by using a duck-typed generic system, similar in nature to C++'s templates.
 
-Overall, I hope that I've succeeded in these goals. If you have things to recommend or other suggestions, I'd be happy to hear them in the \#snuggle channel of the [r/ProgrammingLanguages discord](https://discord.gg/CDzbW2CfQx).
+Overall, I hope that I've succeeded in these goals. If you have things to recommend, for the language or for this wiki, I'd be happy to hear them in the \#snuggle channel of the [r/ProgrammingLanguages discord](https://discord.gg/CDzbW2CfQx).
