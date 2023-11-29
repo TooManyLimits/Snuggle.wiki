@@ -23,15 +23,33 @@ What are all the different kinds of expressions?
 - `;` or `()`. These expressions have a special type, known as "unit", and the *type* is notated as `()`. It is a tuple with no types inside. The type `()` has only one value, hence the name.
 
 ### Variable declarations
-A typical variable declaration is of the form `var <some name>: <some type> = <some expr>`. It creates a variable in the current scope with the given name. For example:
+A typical variable declaration is of the form `var <some name>: <some type> = <some expression>`. It creates a variable in the current scope with the given name. For example:
 - `var a: i32 = 3i32`. This creates a variable called `a`, with type `i32`, and sets its value to `3` (as an i32).
 - `var b: bool = true`. This creates a variable called `b`, with type `bool`, and sets its value to `true`.
+
 Certain information can be *elided*, meaning inferred, from context. For example, the above could be written differently:
 - `var a: i32 = 3`. In this case, Snuggle can figure out that the `3`, which would normally be type `IntLiteral`, should be an `i32`.
 - `var a = 3i32`. Here, Snuggle can figure out that `a`'s type should be `i32`, since it knows the right side expression has type `i32`.
 - `var b = true`. Similarly, since Snuggle knows that the right side is of type bool, it can know that `b` should have type bool as well.
-- Notably, you *cannot* say `var a = 3`. `3` has type `IntLiteral`, which means `a` should have type `IntLiteral` - but IntLiteral is not a type that exists at runtime. How many bits should it take up? Is it signed or unsigned? Since no information is given here that can tell us what specific type this is, Snuggle rejects it.
 
+Notably, you *cannot* say `var a = 3`. `3` has type `IntLiteral`, which means `a` should have type `IntLiteral` - but IntLiteral is not a type that exists at runtime. How many bits should it take up? Is it signed or unsigned? Since no information is given here that can tell us what specific type this is, Snuggle rejects it. Some other languages, including Java and Rust, would assume `i32` in this case, but Snuggle currently does not make such an assumption.
+
+Also notably, it is not possible in Snuggle to declare a variable without initializing it like you can in some other languages. A declaration must always have an `=` sign and provide the variable a starting value.
+
+Example: ```
+var x: i32 = 10
+var y: i32 = 15
+var z = x + y
+```
+We haven't covered + yet, but `i32 + i32` is another `i32`. Since the right side `x + y` is an `i32`, Snuggle knows that `z` should be of type `i32`.
+
+### Assignments
+Very straightforwardly, a basic assignment looks like `<some variable name> = <some expression>`. The type of the expression must match the type of the variable. Once an assignment expression finishes, the value stored in the variable will have been set to the value the expression evaluated to.
+
+Example: ```
+var x: f64 = 1.5 //x is 1.5
+x = 2.4 //x is now 2.4
+```
 
 
 
