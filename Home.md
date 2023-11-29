@@ -5,7 +5,7 @@ There will also be more detailed and thorough documentation later on.
 
 It's recommended that you already know a programming language, so that common terms such as variables won't need to be explained in detail. Snuggle incorporates aspects from a variety of other languages, with Java and Rust as some main inspirations, so having a decent foothold in those languages is helpful (but not necessary).
 
-If you want to just jump in, check out the **Snuggle Basics** (TODO: make a link). If you want a bit more background info about some of the decisions behind the language's inception, read on.
+If you want to just jump in, check out the [Snuggle Basics](https://github.com/TooManyLimits/Snuggle/wiki/Snuggle%20Basics). If you want a bit more background info about some of the decisions behind the language's inception, read on.
 
 ### Why was Snuggle created?
 
