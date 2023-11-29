@@ -36,20 +36,22 @@ Notably, you *cannot* say `var a = 3`. `3` has type `IntLiteral`, which means `a
 
 Also notably, it is not possible in Snuggle to declare a variable without initializing it like you can in some other languages. A declaration must always have an `=` sign and provide the variable a starting value.
 
-Example: ```
+Example: 
+```
 var x: i32 = 10
 var y: i32 = 15
 var z = x + y
 ```
 
-We haven't covered + yet, but `i32 + i32` is another `i32`. Since the right side `x + y` is an `i32`, Snuggle knows that `z` should be of type `i32`.
+We haven't covered + yet, but `i32 + i32` is, as you might expect, another `i32`. Since the right side `x + y` is an `i32`, Snuggle knows that `z` should be of type `i32`.
 
 ### Assignments
 Very straightforwardly, a basic assignment looks like `<some variable name> = <some expression>`. The type of the expression must match the type of the variable. Once an assignment expression finishes, the value stored in the variable will have been set to the value the expression evaluated to.
 
-Example: ```
-var x: f64 = 1.5 //x is 1.5
-x = 2.4 //x is now 2.4
+Example: 
+```
+var x: f64 = 1.5 //x is *declared*, and given the starting value of 1.5f64
+x = 2.4 //Once this assignment is evaluated, x is now 2.4f64.
 ```
 
 
