@@ -1,0 +1,37 @@
+## Expressions
+Snuggle code is built out of **expressions**, which are pieces of code which *evaluate* to some **value**. For example, the expression `5` evaluates to the value 5, and the expression `3 * 4 + 2` evaluates to the value 14. Expressions can be either atomic or composite. `5` is an atomic expression, since it's not made up of smaller parts, but `2 + 3` is a composite expression, because it is made of two smaller expressions - `2` and `3`, combined together with a `+` operator in between.
+
+## Values and Types
+Every **value** has a **type**. A type can be thought of as a category of values. Like expressions, there are atomic types, for example:
+- `bool` is a type representing booleans. It only has two values, `true` and `false`.
+- `i32` is a type representing signed, 32-bit integers. It can hold any whole number from -2^31 to 2^31 - 1, inclusive.
+There are also compound types, like:
+- `(i32, bool)`, which is a *tuple* containing two values inside it; the values are of types `i32` and `bool` respectively.
+- `i32 -> bool`, representing a *function* that accepts an `i32` and returns a `bool`.
+
+If you've used a statically typed programming language before, these should not be too surprising.
+
+## Expression syntax
+What are all the different kinds of expressions?
+
+### Atomics
+- An integer, like `4` or `2`. Numbers of this form have type `IntLiteral`, which only exists at compile time. You cannot create a variable of type `IntLiteral`.
+- A decimal, like `4.5` or `3.0`. Numbers of this form have type `FloatLiteral`, which also only exists at compile time.
+- Qualified numbers, like `4i32`, `2u16`, or `3f32`. These are simply the integer literal followed by one of the 10 built in numeric types, `i8`, `u8`, `i16`, `u16`, `i32`, `u32`, `i64`, `u64`, `f32`, and `f64`. The number in these types represents the number of bits used. An `i` means a signed integer, a `u` means an unsigned integer, and an `f` means a floating-point (or decimal) number.
+- `true` or `false`. These are of type `bool`, and they are the only possible values of type `bool`.
+- A string literal, like `"hello world"`. This has type `str`, which refers to a string, which is essentially a piece of text.
+- `;` or `()`. These expressions have a special type, known as "unit", and the *type* is notated as `()`. It is a tuple with no types inside. The type `()` has only one value, hence the name.
+
+### Variable declarations
+A typical variable declaration is of the form `var <some name>: <some type> = <some expr>`. It creates a variable in the current scope with the given name. For example:
+- `var a: i32 = 3i32`. This creates a variable called `a`, with type `i32`, and sets its value to `3` (as an i32).
+- `var b: bool = true`. This creates a variable called `b`, with type `bool`, and sets its value to `true`.
+Certain information can be *elided*, meaning inferred, from context. For example, the above could be written differently:
+- `var a: i32 = 3`. In this case, Snuggle can figure out that the `3`, which would normally be type `IntLiteral`, should be an `i32`.
+- `var a = 3i32`. Here, Snuggle can figure out that `a`'s type should be `i32`, since it knows the right side expression has type `i32`.
+- `var b = true`. Similarly, since Snuggle knows that the right side is of type bool, it can know that `b` should have type bool as well.
+- Notably, you *cannot* say `var a = 3`. `3` has type `IntLiteral`, which means `a` should have type `IntLiteral` - but IntLiteral is not a type that exists at runtime. How many bits should it take up? Is it signed or unsigned? Since no information is given here that can tell us what specific type this is, Snuggle rejects it.
+
+
+
+
