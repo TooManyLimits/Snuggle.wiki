@@ -41,6 +41,7 @@ var x: i32 = 10
 var y: i32 = 15
 var z = x + y
 ```
+
 We haven't covered + yet, but `i32 + i32` is another `i32`. Since the right side `x + y` is an `i32`, Snuggle knows that `z` should be of type `i32`.
 
 ### Assignments
