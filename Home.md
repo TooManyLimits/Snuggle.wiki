@@ -16,7 +16,7 @@ However, I encountered a couple of problems with using Lua in Java:
 
 My goal with creating Snuggle is to solve these problems. 
 
-### How does it solve these problems?
+### What does it do?
 
 - Snuggle is statically typed and compiles to JVM bytecode, meaning there isn't unnecessary slowdown from running an interpreter, or from extremely dynamic structure in the language's semantics (particularly metatables in Lua's case, as well as dynamic dispatch in general).
 - Snuggle adopts certain design patterns in order to keep closer and interoperable with Java code; for example, it includes inheritance, and manages operator overloading as just being regular method calls, because Java does not have special operator overloading.
