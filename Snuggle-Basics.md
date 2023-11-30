@@ -57,5 +57,27 @@ var x: f64 = 1.5 //x is *declared*, and given the starting value of 1.5f64
 x = 2.4 //Once this assignment is evaluated, x is now 2.4f64.
 ```
 
+### Method calls
+Method calls are a very key concept in Snuggle and other languages. Every *type* has a set of *methods* on it. Methods are essentially blocks of code, which can be *called* in order to run the code inside.
+
+A simple method call expression is of the form: `<some expression>.<some name>(<some expressions, separated by commas>)`.
+
+The first expression, before the `.`, is known as the "receiver". The expressions inside the parentheses are known as the "arguments". When encountering this expression, Snuggle will find the *type* of the receiver, then look up what methods exist for that type. It will look for a method that works with what you've told it, taking into account the *name of the method* that you specified as well as the *types of the arguments*. Here's a simple example.
+
+```
+var x: i32 = 10
+var y: i32 = x.add(15)
+```
+
+Here, we create `x` to be of type `i32`. Then, we create `y` and set it to the result of a method call.
+
+The *receiver* is `x`, and we know the type of `x` is `i32`. So we'll start looking for methods on `i32`, with the name "add", and which are okay with getting a number as the argument. As it turns out, there is exactly one such method, and what it does is... of course, add the two numbers. `y` will have the value `25i32` once it's created.
+
+### Operators
+
+Once you understand method calls, operators follow almost instantly. Operators are *literally just method calls* with special names. For example, `a.add(b)` can also be written as `a + b`. `a - b` is actually just `a.sub(b)`. It would get really annoying to write "add" and "sub" and the like all the time, so these operators are shorthand for it. Here's the list of all operators and their corresponding names:
+
+`TODO`
+
 ### TODO: Rest of the expressions
 
