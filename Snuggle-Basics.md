@@ -30,7 +30,7 @@ A typical variable declaration is of the form `var <some name>: <some type> = <s
 - `var a: i32 = 3i32`. This creates a variable called `a`, with type `i32`, and sets its value to `3` (as an i32).
 - `var b: bool = true`. This creates a variable called `b`, with type `bool`, and sets its value to `true`.
 
-Certain information can be *elided*, meaning inferred, from context. For example, the above could be written differently:
+Certain information can be inferred from context. For example, the above could be written differently:
 - `var a: i32 = 3`. In this case, Snuggle can figure out that the `3`, which would normally be type `IntLiteral`, should be an `i32`.
 - `var a = 3i32`. Here, Snuggle can figure out that `a`'s type should be `i32`, since it knows the right side expression has type `i32`.
 - `var b = true`. Similarly, since Snuggle knows that the right side is of type bool, it can know that `b` should have type bool as well.
