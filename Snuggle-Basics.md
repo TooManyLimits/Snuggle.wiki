@@ -75,7 +75,7 @@ The *receiver* is `x`, and we know the type of `x` is `i32`. So we'll start look
 
 ### Operators
 
-Once you understand method calls, operators follow almost instantly. Operators are *literally just method calls* with special names. For example, `a.add(b)` can also be written as `a + b`. `a - b` is actually just `a.sub(b)`. It would get really annoying to write method calls like this all the time, so these operators are shorthand for it. Here's the list of all operators with corresponding method-call forms:
+Once you understand method calls, operators follow almost instantly. Operators are *literally just method calls*, only written differently. For example, `a.add(b)` can also be written as `a + b`. `a - b` is actually just `a.sub(b)`. It would get really annoying to write method calls like this all the time, so these operators are shorthand for it. Here's the list of all operators with corresponding method-call forms:
 
 | Binary Operator | Method call     | General Purpose          |
 | --------------- | --------------- | ------------------------ |
