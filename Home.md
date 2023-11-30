@@ -11,7 +11,7 @@ If you want to just jump in, check out the [Snuggle Basics](https://github.com/T
 
 The original idea behind the creation of Snuggle was born from a problem related to modding Minecraft. There are a variety of mods for Minecraft which use embeddable scripting languages, with the most popular being Lua. One mod that I helped develop was implemented using [LuaJ](https://github.com/luaj/luaj), a runtime for Lua on the JVM.
 However, I encountered a couple of problems with using Lua in Java:
-- Running Lua is a fair bit slower than running Java. Even if you compile it to JVM bytecode instead of using an interpreter, Lua's semantics and structure are not extremely conducive to the JVM, what with Lua being a highly dynamic language.
+- Running Lua is a fair bit slower than running Java. Even if you compile it to JVM bytecode instead of using an interpreter, Lua's semantics and structure are not extremely favorable for the JVM, what with Lua being a highly dynamic language.
 - It's also difficult to create code that seamlessly interacts between the enclosing Java program and the Lua program. Because the structure and semantics of the two languages are very different, bridging code and interactions between them is needlessly difficult.
 
 My goal with creating Snuggle is to solve these problems. 
