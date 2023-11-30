@@ -20,7 +20,7 @@ What are all the different kinds of expressions?
 ### Atomics
 - An integer, like `4` or `2`. Numbers of this form have type `IntLiteral`, which only exists at compile time, and has ""infinite"" precision. You cannot create a variable of type `IntLiteral`.
 - A decimal, like `4.5` or `3.0`. Numbers of this form have type `FloatLiteral`, which also only exists at compile time, and also has ""infinite"" precision.
-- Qualified numbers, like `4i32`, `2u16`, or `3f32`. These are simply the integer literal followed by one of the 10 built in numeric types, `i8`, `u8`, `i16`, `u16`, `i32`, `u32`, `i64`, `u64`, `f32`, and `f64`. The number in these types represents the number of bits used. An `i` means a signed integer, a `u` means an unsigned integer, and an `f` means a floating-point (or decimal) number.
+- Qualified numbers, like `4i32`, `2u16`, `3f32`, or `4.7f64`. These are simply the numeric literal followed by one of the 10 built in numeric types, `i8`, `u8`, `i16`, `u16`, `i32`, `u32`, `i64`, `u64`, `f32`, and `f64`. The number in these types represents the number of bits used. An `i` means a signed integer, a `u` means an unsigned integer, and an `f` means a floating-point (or decimal) number.
 - `true` or `false`. These are of type `bool`, and they are the only possible values of type `bool`.
 - A string literal, like `"hello world"`. This has type `str`, which refers to a string, which is essentially just a piece of text.
 - `;` or `()`. These expressions have a special type, known as "unit", and the *type* is notated as `()`. It is a tuple with no types inside. The type `()` has only one value, hence the name.
