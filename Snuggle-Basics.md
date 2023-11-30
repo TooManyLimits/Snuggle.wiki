@@ -75,9 +75,42 @@ The *receiver* is `x`, and we know the type of `x` is `i32`. So we'll start look
 
 ### Operators
 
-Once you understand method calls, operators follow almost instantly. Operators are *literally just method calls* with special names. For example, `a.add(b)` can also be written as `a + b`. `a - b` is actually just `a.sub(b)`. It would get really annoying to write "add" and "sub" and the like all the time, so these operators are shorthand for it. Here's the list of all operators and their corresponding names:
+Once you understand method calls, operators follow almost instantly. Operators are *literally just method calls* with special names. For example, `a.add(b)` can also be written as `a + b`. `a - b` is actually just `a.sub(b)`. It would get really annoying to write method calls like this all the time, so these operators are shorthand for it. Here's the list of all operators with corresponding method-call forms:
 
-`TODO`
+| Binary Operator | Method call     | General Purpose          |
+| --------------- | --------------- | ------------------------ |
+| `a + b`         | `a.add(b)`      | Addition                 |
+| `a - b`         | `a.sub(b)`      | Subtraction              |
+| `a * b`         | `a.mul(b)`      | Multiplication           |
+| `a / b`         | `a.div(b)`      | Division                 |
+| `a % b`         | `a.rem(b)`      | Remainder                |
+| `a ** b`        | `a.pow(b)`      | Exponentiation           |
+| `a & b`         | `a.band(b)`     | Bitwise AND operation    |
+| `a \| b`         | `a.bor(b)`      | Bitwise OR operation     |
+| `a ^ b`         | `a.bxor(b)`     | Bitwise XOR operation    |
+| `a >> b`        | `a.shr(b)`      | Bit shift right          |
+| `a << b`        | `a.shl(b)`      | Bit shift left           |
+| `a == b`        | `a.eq(b)`       | Equality check           |
+| `a != b`        | `a.eq(b).not()` | Not-equality check       |
+| `a > b`         | `a.gt(b)`       | Greater than             |
+| `a < b`         | `a.lt(b)`       | Less than                |
+| `a >= b`        | `a.ge(b)`       | Greater than or equal to |
+| `a <= b`        | `a.le(b)`       | Less than or equal to    |
+
+| Unary Operator  | Method call     | General Purpose          |
+| --------------- | --------------- | ------------------------ |
+| `-a`            | `a.neg()`       | Negation                 |
+| `!a`            | `a.not()`       | Inverting booleans       |
+| `~a`            | `a.bnot()`      | Bitwise NOT operation    |
+| `#a`            | `a.size()`      | Size of a collection     |
+| `*a`            | `a.get()`       | Unwrapping something     |
+
+| Special Operator | Method call     | General Purpose            |
+| ---------------- | --------------- | -------------------------- |
+| `a()`            | `a.invoke()`    | Calling a function         |
+| `a(b, c)`        | `a.invoke(b, c)`| Calling with arguments     |
+| `a[]`            | `a.get()`       | Unwrapping (weird version) |
+| `a[b, c]`        | `a.get(b, c)`   | Getting with arguments     |
 
 ### TODO: Rest of the expressions
 
